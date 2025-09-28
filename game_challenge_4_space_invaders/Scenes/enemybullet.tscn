@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://bep82hfup6p28"]
+
+[ext_resource type="Script" uid="uid://8ik6fcqmtehg" path="res://Scripts/enemybullet.gd" id="1_we1rp"]
+[ext_resource type="Texture2D" uid="uid://qu7hhsbx5c8g" path="res://Assets/enemybullet1.png" id="2_we1rp"]
+[ext_resource type="Texture2D" uid="uid://eytjp4hpcsov" path="res://Assets/enemybullet2.png" id="3_c3gpq"]
+[ext_resource type="Texture2D" uid="uid://iuno78ddoqki" path="res://Assets/enemybullet3.png" id="4_w0bao"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qttmj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_we1rp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_c3gpq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_w0bao")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6afsh"]
+radius = 4.0
+height = 20.0
+
+[node name="Bullet" type="CharacterBody2D" groups=["bullet"]]
+script = ExtResource("1_we1rp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 3.14159
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_qttmj")
+autoplay = "default"
+frame = 1
+frame_progress = 0.621399
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("CapsuleShape2D_6afsh")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,162 @@
+[gd_scene load_steps=10 format=3 uid="uid://cpnssc3hlffr5"]
+
+[ext_resource type="PackedScene" uid="uid://chnlh0rvn1p5n" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://bugn3h27a6yws" path="res://Scripts/main.gd" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://nyedbop06gua" path="res://Scenes/special_enemy.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://dht8qdnhcri8c" path="res://Scenes/enemy_1.tscn" id="3_jjvhh"]
+[ext_resource type="Script" uid="uid://c1l2kw88oa1k7" path="res://Scripts/row.gd" id="4_kry3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7u77a"]
+size = Vector2(21.25, 730.594)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjgbg"]
+size = Vector2(483, 20)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bo1nx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjvhh"]
+size = Vector2(397, 20)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jjvhh")
+special_enemy = ExtResource("3_8gbba")
+
+[node name="Boundaries" type="Node2D" parent="."]
+
+[node name="Walls" type="StaticBody2D" parent="Boundaries" groups=["wall"]]
+position = Vector2(0, 4)
+
+[node name="Left" type="CollisionShape2D" parent="Boundaries/Walls" groups=["wall"]]
+position = Vector2(-11, 381)
+shape = SubResource("RectangleShape2D_7u77a")
+
+[node name="Right" type="CollisionShape2D" parent="Boundaries/Walls" groups=["wall"]]
+position = Vector2(491, 383)
+shape = SubResource("RectangleShape2D_7u77a")
+
+[node name="Ceiling" type="Area2D" parent="Boundaries"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/Ceiling"]
+position = Vector2(240, 11)
+shape = SubResource("RectangleShape2D_jjgbg")
+
+[node name="Floor" type="Area2D" parent="Boundaries"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/Floor"]
+position = Vector2(234, 685)
+shape = SubResource("WorldBoundaryShape2D_bo1nx")
+
+[node name="Player" parent="." instance=ExtResource("1_jjgbg")]
+position = Vector2(231, 628)
+
+[node name="Enemies" type="Node2D" parent="."]
+position = Vector2(242, 191)
+
+[node name="First_Row" type="Area2D" parent="Enemies"]
+position = Vector2(0, 66)
+script = ExtResource("4_kry3j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/First_Row"]
+position = Vector2(1.5, 0)
+shape = SubResource("RectangleShape2D_jjvhh")
+
+[node name="Enemy_1" parent="Enemies/First_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(122, 4)
+
+[node name="Enemy_2" parent="Enemies/First_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(34, 4)
+
+[node name="Enemy_3" parent="Enemies/First_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(-50, 4)
+
+[node name="Enemy_4" parent="Enemies/First_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(-139, 4)
+
+[node name="Timer" type="Timer" parent="Enemies/First_Row"]
+autostart = true
+
+[node name="Second_Row" type="Area2D" parent="Enemies"]
+position = Vector2(0, 5)
+script = ExtResource("4_kry3j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Second_Row"]
+position = Vector2(1.5, 0)
+shape = SubResource("RectangleShape2D_jjvhh")
+
+[node name="Enemy_1" parent="Enemies/Second_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(122, 4)
+
+[node name="Enemy_2" parent="Enemies/Second_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(34, 4)
+
+[node name="Enemy_3" parent="Enemies/Second_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(-50, 4)
+
+[node name="Enemy_4" parent="Enemies/Second_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(-139, 4)
+
+[node name="Timer" type="Timer" parent="Enemies/Second_Row"]
+autostart = true
+
+[node name="Third_Row" type="Area2D" parent="Enemies"]
+position = Vector2(0, -54)
+script = ExtResource("4_kry3j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Third_Row"]
+position = Vector2(1.5, 0)
+shape = SubResource("RectangleShape2D_jjvhh")
+
+[node name="Enemy_1" parent="Enemies/Third_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(122, 4)
+
+[node name="Enemy_2" parent="Enemies/Third_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(34, 4)
+
+[node name="Enemy_3" parent="Enemies/Third_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(-50, 4)
+
+[node name="Enemy_4" parent="Enemies/Third_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(-139, 4)
+
+[node name="Timer" type="Timer" parent="Enemies/Third_Row"]
+autostart = true
+
+[node name="Fourth_Row" type="Area2D" parent="Enemies"]
+position = Vector2(0, -109)
+script = ExtResource("4_kry3j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Fourth_Row"]
+position = Vector2(1.5, 0)
+shape = SubResource("RectangleShape2D_jjvhh")
+
+[node name="Enemy_1" parent="Enemies/Fourth_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(122, 4)
+
+[node name="Enemy_2" parent="Enemies/Fourth_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(34, 4)
+
+[node name="Enemy_3" parent="Enemies/Fourth_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(-50, 4)
+
+[node name="Enemy_4" parent="Enemies/Fourth_Row" instance=ExtResource("3_jjvhh")]
+position = Vector2(-139, 4)
+
+[node name="Timer" type="Timer" parent="Enemies/Fourth_Row"]
+autostart = true
+
+[node name="SpecialEnemySpawn" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="ShootTimer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="Enemies/First_Row" to="Enemies/First_Row" method="_on_body_entered"]
+[connection signal="timeout" from="Enemies/First_Row/Timer" to="Enemies/First_Row" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Enemies/Second_Row" to="Enemies/Second_Row" method="_on_body_entered"]
+[connection signal="timeout" from="Enemies/Second_Row/Timer" to="Enemies/Second_Row" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Enemies/Third_Row" to="Enemies/Third_Row" method="_on_body_entered"]
+[connection signal="timeout" from="Enemies/Third_Row/Timer" to="Enemies/Third_Row" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Enemies/Fourth_Row" to="Enemies/Fourth_Row" method="_on_body_entered"]
+[connection signal="timeout" from="Enemies/Fourth_Row/Timer" to="Enemies/Fourth_Row" method="_on_timer_timeout"]
+[connection signal="timeout" from="SpecialEnemySpawn" to="." method="_on_special_enemy_spawn_timeout"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
